@@ -1,0 +1,67 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background-color: #f3f4f6;
+}
+
+.animation-stage {
+    position: relative;
+    width: min(352px, calc(100vw - 32px));
+    aspect-ratio: 352 / 322;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100px;
+    height: 100px;
+    background-color: #e11d1d;
+    animation: move-square 4s linear infinite;
+}
+
+@keyframes move-square {
+    0% {
+        top: 0;
+        left: 0;
+        background-color: #e11d1d;
+    }
+
+    25% {
+        top: 0;
+        left: calc(100% - 100px);
+        background-color: #facc15;
+    }
+
+    50% {
+        top: calc(100% - 100px);
+        left: calc(100% - 100px);
+        background-color: #078b22;
+    }
+
+    75% {
+        top: calc(100% - 100px);
+        left: 0;
+        background-color: #2414d8;
+    }
+
+    100% {
+        top: 0;
+        left: 0;
+        background-color: #e11d1d;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .square {
+        animation: none;
+    }
+}
